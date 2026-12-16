@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Линочки 💜</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .page.hidden { display: none; }
+
+  /* ---------- СТРАНИЦА 1: ЛАВАНДОВАЯ ---------- */
+  #page1 {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+  }
+
+  .love-button {
+    background: linear-gradient(135deg, #b794f6 0%, #9f7aea 100%);
+    color: #fff;
+    border: none;
+    padding: 18px 42px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(159, 122, 234, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 2;
+  }
+  .love-button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(159,122,234,0.6); }
+  .love-button:active { transform: translateY(1px) scale(0.98); }
+
+  .message-container {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .message-container.visible { opacity: 1; transform: translateY(0); }
+
+  .love-message {
+    font-size: 26px;
+    font-weight: 700;
+    color: #6b46c1;
+    margin-bottom: 18px;
+    line-height: 1.4;
+    text-shadow: 0 2px 8px rgba(183, 148, 246, 0.4);
+  }
+
+  .heart-wrapper {
+    display: inline-block;
+    transition: transform 0.4s ease;
+  }
+  .heart {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    position: relative;
+    transform-origin: center;
+  }
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 40px;
+    height: 64px;
+    background: #b794f6;
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 0 20px rgba(183, 148, 246, 0.7);
+  }
+  .heart::before { left: 40px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .heart::after  { left: 0;    transform: rotate(45deg);  transform-origin: 100% 100%; }
+
+  .heart.beating { animation: beat 1s ease-in-out infinite; }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25%      { transform: scale(1.25); }
+    50%      { transform: scale(0.95); }
+    75%      { transform: scale(1.15); }
+  }
+
+  .next-button {
+    margin-top: 28px;
+    background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 38px;
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .next-button.visible { opacity: 1; pointer-events: auto; }
+  .next-button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 28px rgba(139,92,246,0.65); }
+  .next-button:active { transform: translateY(1px) scale(0.98); }
+
+  .love-timer {
+    position: fixed;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #7c5cc4;
+    opacity: 0.85;
+    text-shadow: 0 1px 4px rgba(255,255,255,0.6);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .floating-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    z-index: 10;
+    animation: floatAway 1.4s ease-out forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes floatAway {
+    0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot)); }
+  }
+
+  /* ---------- СТРАНИЦА 2: ФИСТАШКОВАЯ ---------- */
+  #page2 {
+    background: linear-gradient(135deg, #d4e8b8 0%, #c1dd9a 50%, #b5d47f 100%);
+  }
+
+  .card {
+    max-width: 640px;
+    padding: 40px 32px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 28px;
+    box-shadow: 0 12px 40px rgba(120, 150, 80, 0.35);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.9s ease both;
+  }
+
+  .eyes-message {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a6b2a;
+    line-height: 1.45;
+    text-shadow: 0 2px 8px rgba(180, 210, 140, 0.6);
+  }
+
+  .eyes-message .heart-emoji {
+    display: inline-block;
+    animation: beat-emoji 1.2s ease-in-out infinite;
+  }
+
+  @keyframes beat-emoji {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.3); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-button {
+    display: inline-block;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #9fbf6b 0%, #86a854 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(120, 150, 80, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .back-button:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(120,150,80,0.6); }
+  .back-button:active { transform: translateY(1px) scale(0.98); }
+
+  .more-button {
+    display: inline-block;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #8fbc5a 0%, #7aa84c 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 38px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(120, 150, 80, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .more-button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 28px rgba(120,150,80,0.65); }
+  .more-button:active { transform: translateY(1px) scale(0.98); }
+
+  /* ---------- СТРАНИЦА 3: КОТЁНОК-СТИКЕР ---------- */
+  #page3 {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede0ff 100%);
+  }
+
+  .kitten-card {
+    max-width: 600px;
+    padding: 36px 32px 42px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 32px;
+    box-shadow: 0 14px 44px rgba(159, 122, 234, 0.28);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.9s ease both;
+  }
+
+  .kitten-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #7c5cc4;
+    margin-bottom: 20px;
+    line-height: 1.35;
+    text-shadow: 0 2px 10px rgba(183, 148, 246, 0.5);
+  }
+
+  .kitten-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto 22px;
+  }
+
+  .sticker-kitten {
+    width: 220px;
+    max-width: 62vw;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    animation: kitten-float 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 18px rgba(139, 92, 246, 0.35));
+    transition: transform 0.25s ease;
+  }
+
+  @keyframes kitten-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-8px) scale(1.03); }
+  }
+
+  .sticker-kitten.jump { animation: kittenJump 0.6s ease; }
+
+  @keyframes kittenJump {
+    0%   { transform: translateY(0) scale(1); }
+    30%  { transform: translateY(-26px) scale(1.08); }
+    55%  { transform: translateY(0) scale(0.95); }
+    75%  { transform: translateY(-10px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  .kitten-bubble {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translate(-50%, -100%) scale(0.8);
+    background: #fff;
+    color: #7c5cc4;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(159, 122, 234, 0.35);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 4;
+  }
+
+  .kitten-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 8px 0 8px;
+    border-style: solid;
+    border-color: #fff transparent transparent transparent;
+  }
+
+  .kitten-wrap:hover .kitten-bubble,
+  .kitten-bubble.show {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+
+  .kitten-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .back-button-lav {
+    display: inline-block;
+    background: linear-gradient(135deg, #cbb0f7 0%, #b794f6 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(159, 122, 234, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .back-button-lav:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(159,122,234,0.6); }
+  .back-button-lav:active { transform: translateY(1px) scale(0.98); }
+
+  /* ---------- СТРАНИЦА 4: ЯЩЕРКА-СТИКЕР ---------- */
+  #page4 {
+    background: linear-gradient(135deg, #b5b36a 0%, #9a9854 50%, #7f7d42 100%);
+  }
+
+  .lizard-card {
+    max-width: 620px;
+    padding: 36px 30px 38px;
+    background: rgba(255, 255, 255, 0.42);
+    border-radius: 32px;
+    box-shadow: 0 14px 44px rgba(80, 80, 30, 0.4);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.9s ease both;
+  }
+
+  .lizard-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #3f3d18;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-shadow: 0 2px 8px rgba(255, 255, 200, 0.5);
+  }
+
+  .sticker-lizard {
+    width: 220px;
+    max-width: 62vw;
+    height: auto;
+    display: block;
+    margin: 0 auto 18px;
+    animation: lizard-bob 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 10px 16px rgba(60, 55, 20, 0.35));
+  }
+
+  @keyframes lizard-bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-6px) rotate(1deg); }
+  }
+
+  .lizard-caption {
+    font-size: 22px;
+    font-weight: 700;
+    color: #3f3d18;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 6px rgba(255, 255, 200, 0.5);
+  }
+
+  .lizard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .more-button-olive {
+    display: inline-block;
+    background: linear-gradient(135deg, #c9c77a 0%, #a8a65a 100%);
+    color: #3f3d18;
+    border: none;
+    padding: 16px 34px;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(80, 80, 30, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .more-button-olive:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 28px rgba(80,80,30,0.5); }
+  .more-button-olive:active { transform: translateY(1px) scale(0.98); }
+
+  .back-button-olive {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.55);
+    color: #3f3d18;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(80, 80, 30, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .back-button-olive:hover { transform: translateY(-2px); }
+  .back-button-olive:active { transform: translateY(1px) scale(0.98); }
+
+  /* ---------- СТРАНИЦА 5: ФИНАЛЬНАЯ ---------- */
+  #page5 {
+    background: linear-gradient(135deg, #f5ecff 0%, #e9d5ff 50%, #d8b4fe 100%);
+  }
+
+  .final-card {
+    max-width: 680px;
+    padding: 40px 34px 44px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 32px;
+    box-shadow: 0 14px 48px rgba(139, 92, 246, 0.3);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.9s ease both;
+  }
+
+  .final-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5b3fa0;
+    line-height: 1.55;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(183, 148, 246, 0.35);
+  }
+
+  .final-happiness {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: #7c5cc4;
+    margin-top: 18px;
+  }
+
+  .final-heart-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 26px;
+  }
+
+  .final-heart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s ease;
+    user-select: none;
+  }
+
+  .final-heart-btn:active { transform: scale(0.9); }
+
+  .final-heart {
+    display: inline-block;
+    width: 90px;
+    height: 90px;
+    position: relative;
+    transform-origin: center;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), width 0.25s ease, height 0.25s ease;
+  }
+
+  .final-heart::before,
+  .final-heart::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 45px;
+    height: 72px;
+    background: #a78bfa;
+    border-radius: 45px 45px 0 0;
+    box-shadow: 0 0 24px rgba(167, 139, 250, 0.75);
+    transition: width 0.25s ease, height 0.25s ease, left 0.25s ease, background 0.25s ease;
+  }
+
+  .final-heart::before { left: 45px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .final-heart::after  { left: 0;    transform: rotate(45deg);  transform-origin: 100% 100%; }
+
+  .final-heart.pulse {
+    animation: finalPulse 0.5s ease;
+  }
+
+  @keyframes finalPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .final-heart-counter {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #7c5cc4;
+    min-height: 22px;
+    transition: opacity 0.3s ease;
+  }
+
+  .confetti-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 20px;
+    animation: confettiBurst 1.6s cubic-bezier(.2,.8,.3,1) forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes confettiBurst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(0.4) rotate(0deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translate(calc(var(--tx) * 0.35), calc(var(--ty) * 0.35 - 40px)) scale(1.1) rotate(calc(var(--rot) * 0.3));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), calc(var(--ty) + 220px)) scale(0.7) rotate(var(--rot));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .love-message { font-size: 20px; }
+    .heart { width: 60px; height: 60px; }
+    .heart::before, .heart::after { width: 30px; height: 48px; }
+    .heart::before { left: 30px; }
+    .eyes-message { font-size: 21px; }
+    .card { padding: 28px 20px; }
+    .kitten-title { font-size: 24px; }
+    .kitten-card { padding: 26px 18px 30px; }
+    .kitten-bubble { font-size: 14px; padding: 8px 14px; }
+    .love-timer { font-size: 13px; }
+    .lizard-title { font-size: 21px; }
+    .lizard-caption { font-size: 17px; }
+    .lizard-card { padding: 26px 18px 28px; }
+    .final-text { font-size: 17px; }
+    .final-happiness { font-size: 21px; }
+    .final-card { padding: 28px 20px 32px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= СТРАНИЦА 1 ================= -->
+  <div class="page" id="page1">
+    <button class="love-button" id="loveButton">Нажми меня! 💜</button>
+
+    <div class="message-container" id="messageContainer">
+      <p class="love-message">Я тебя очень люблю, Линочка!<br>Обниму тебя при встрече! 🤗</p>
+      <div class="heart-wrapper" id="heartWrapper">
+        <div class="heart" id="heart"></div>
+      </div>
+      <br>
+      <button class="next-button" id="nextButton">Жми ещё!</button>
+    </div>
+
+    <div class="love-timer" id="loveTimer">Люблю тебя уже 0 секунд 💜</div>
+  </div>
+
+  <!-- ================= СТРАНИЦА 2 ================= -->
+  <div class="page hidden" id="page2">
+    <div class="card">
+      <p class="eyes-message">
+        У тебя невероятно красивые и милые глаза!<br>
+        Я готов смотреть в них бесконечно!
+        <span class="heart-emoji">💚</span>
+      </p>
+      <div>
+        <button class="more-button" id="moreButton">И ещё разок!</button>
+      </div>
+      <div>
+        <button class="back-button" id="backButton2">← Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= СТРАНИЦА 3: КОТЁНОК ================= -->
+  <div class="page hidden" id="page3">
+    <div class="kitten-card">
+      <h2 class="kitten-title">Ты мой котёночек! 🐱💜</h2>
+      <div class="kitten-wrap" id="kittenWrap">
+        <div class="kitten-bubble" id="kittenBubble">мур-мур 🐾</div>
+
+        <!-- СТИКЕР КОТЁНКА (SVG, без файлов) -->
+        <svg class="sticker-kitten" id="kittenSticker" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Милый котёночек">
+          <!-- хвост -->
+          <path d="M170 175 C205 170, 210 130, 185 115" fill="none" stroke="#d8c6f5" stroke-width="16" stroke-linecap="round"/>
+          <path d="M170 175 C205 170, 210 130, 185 115" fill="none" stroke="#b794f6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12"/>
+          <!-- тело -->
+          <ellipse cx="110" cy="178" rx="58" ry="42" fill="#f4ecff"/>
+          <ellipse cx="110" cy="184" rx="38" ry="26" fill="#fff"/>
+          <!-- лапки -->
+          <ellipse cx="82" cy="212" rx="16" ry="10" fill="#fff" stroke="#d8c6f5" stroke-width="2"/>
+          <ellipse cx="138" cy="212" rx="16" ry="10" fill="#fff" stroke="#d8c6f5" stroke-width="2"/>
+          <!-- ушки -->
+          <path d="M62 88 L50 34 L98 62 Z" fill="#f4ecff" stroke="#d8c6f5" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M158 88 L170 34 L122 62 Z" fill="#f4ecff" stroke="#d8c6f5" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M66 80 L58 46 L90 64 Z" fill="#ffc4dd"/>
+          <path d="M154 80 L162 46 L130 64 Z" fill="#ffc4dd"/>
+          <!-- голова -->
+          <ellipse cx="110" cy="105" rx="62" ry="54" fill="#f9f4ff" stroke="#d8c6f5" stroke-width="3"/>
+          <!-- полосочки -->
+          <path d="M96 56 L100 74 M110 52 L110 72 M124 56 L120 74" stroke="#c8b4ef" stroke-width="4" stroke-linecap="round"/>
+          <!-- глазки -->
+          <ellipse cx="84" cy="104" rx="13" ry="15" fill="#5b3fa0"/>
+          <ellipse cx="136" cy="104" rx="13" ry="15" fill="#5b3fa0"/>
+          <circle cx="89" cy="98" r="5" fill="#fff"/>
+          <circle cx="141" cy="98" r="5" fill="#fff"/>
+          <circle cx="80" cy="110" r="2.5" fill="#fff" opacity="0.8"/>
+          <circle cx="132" cy="110" r="2.5" fill="#fff" opacity="0.8"/>
+          <!-- носик и ротик -->
+          <path d="M105 120 L115 120 L110 126 Z" fill="#ff9ec4"/>
+          <path d="M110 126 Q102 134 96 128 M110 126 Q118 134 124 128" fill="none" stroke="#c48fd8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- усики -->
+          <path d="M58 112 L38 108 M58 120 L38 122 M162 112 L182 108 M162 120 L182 122" stroke="#d8c6f5" stroke-width="2" stroke-linecap="round"/>
+          <!-- румянец -->
+          <ellipse cx="64" cy="120" rx="9" ry="5" fill="#ffc4dd" opacity="0.7"/>
+          <ellipse cx="156" cy="120" rx="9" ry="5" fill="#ffc4dd" opacity="0.7"/>
+          <!-- бантик на ушке -->
+          <g transform="translate(162, 52)">
+            <path d="M0 0 L-22 -10 L-22 10 Z" fill="#b794f6"/>
+            <path d="M0 0 L22 -10 L22 10 Z" fill="#b794f6"/>
+            <circle cx="0" cy="0" r="6" fill="#9f7aea"/>
+          </g>
+        </svg>
+      </div>
+      <div class="kitten-actions">
+        <button class="more-button" id="lizardButton">Ещё разочек!</button>
+        <button class="back-button-lav" id="backButton3">← Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= СТРАНИЦА 4: ЯЩЕРКА ================= -->
+  <div class="page hidden" id="page4">
+    <div class="lizard-card">
+      <h2 class="lizard-title">И ящерка у нас обязательно появится!</h2>
+
+      <!-- СТИКЕР ЯЩЕРКИ (SVG, без файлов) -->
+      <svg class="sticker-lizard" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Улыбающаяся ящерка">
+        <!-- хвост -->
+        <path d="M175 140 C210 145, 205 105, 180 92" fill="none" stroke="#e8c76a" stroke-width="18" stroke-linecap="round"/>
+        <path d="M175 140 C210 145, 205 105, 180 92" fill="none" stroke="#c9a23f" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 10"/>
+        <!-- тело -->
+        <ellipse cx="105" cy="140" rx="62" ry="38" fill="#f3dd94"/>
+        <ellipse cx="105" cy="148" rx="44" ry="24" fill="#fff3c9"/>
+        <!-- лапки -->
+        <ellipse cx="66" cy="170" rx="16" ry="9" fill="#f3dd94" stroke="#c9a23f" stroke-width="2"/>
+        <ellipse cx="146" cy="170" rx="16" ry="9" fill="#f3dd94" stroke="#c9a23f" stroke-width="2"/>
+        <!-- голова -->
+        <ellipse cx="105" cy="82" rx="58" ry="48" fill="#f7e6a8" stroke="#c9a23f" stroke-width="3"/>
+        <!-- пятнышки -->
+        <circle cx="78" cy="52" r="6" fill="#e0b955" opacity="0.7"/>
+        <circle cx="100" cy="44" r="5" fill="#e0b955" opacity="0.7"/>
+        <circle cx="124" cy="52" r="6" fill="#e0b955" opacity="0.7"/>
+        <circle cx="140" cy="68" r="4" fill="#e0b955" opacity="0.7"/>
+        <circle cx="68" cy="68" r="4" fill="#e0b955" opacity="0.7"/>
+        <!-- закрытые счастливые глазки -->
+        <path d="M72 86 Q84 78 96 86" fill="none" stroke="#6b5518" stroke-width="4" stroke-linecap="round"/>
+        <path d="M114 86 Q126 78 138 86" fill="none" stroke="#6b5518" stroke-width="4" stroke-linecap="round"/>
+        <!-- широкая улыбка -->
+        <path d="M72 104 Q105 126 138 104" fill="none" stroke="#8a6a1f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M88 112 Q105 122 122 112" fill="#ffd0dc" opacity="0.8"/>
+        <!-- ноздри -->
+        <circle cx="96" cy="94" r="2" fill="#8a6a1f"/>
+        <circle cx="114" cy="94" r="2" fill="#8a6a1f"/>
+        <!-- румянец -->
+        <ellipse cx="66" cy="102" rx="9" ry="5" fill="#ffc4dd" opacity="0.8"/>
+        <ellipse cx="144" cy="102" rx="9" ry="5" fill="#ffc4dd" opacity="0.8"/>
+      </svg>
+
+      <p class="lizard-caption">Будешь его развлекать, а я за ним убирать! 😂</p>
+      <div class="lizard-actions">
+        <button class="more-button-olive" id="finalButton">Теперь точно последняя!)</button>
+        <button class="back-button-olive" id="backButton4">← Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= СТРАНИЦА 5: ФИНАЛЬНАЯ ================= -->
+  <div class="page hidden" id="page5">
+    <div class="final-card">
+      <p class="final-text">
+        Я очень рад, что в моей жизни есть человек, которого я могу удивлять и радовать подобными мелочами!<br>
+        Я надеюсь, что смог чуть-чуть поднять тебе настроение и развеселить этой штучкой!
+        <span class="final-happiness">Ты моё счастье! 💜</span>
+      </p>
+
+      <div class="final-heart-wrap">
+        <button class="final-heart-btn" id="finalHeartBtn" aria-label="Тыкни сердечко">
+          <span class="final-heart" id="finalHeart"></span>
+        </button>
+        <div class="final-heart-counter" id="finalHeartCounter"></div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <button class="back-button-lav" id="backButton5">← Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const page4 = document.getElementById('page4');
+    const page5 = document.getElementById('page5');
+
+    const pages = [page1, page2, page3, page4, page5];
+
+    const loveButton = document.getElementById('loveButton');
+    const container = document.getElementById('messageContainer');
+    const heart = document.getElementById('heart');
+    const heartWrapper = document.getElementById('heartWrapper');
+    const nextButton = document.getElementById('nextButton');
+
+    const moreButton = document.getElementById('moreButton');
+    const lizardButton = document.getElementById('lizardButton');
+    const finalButton = document.getElementById('finalButton');
+    const backButton2 = document.getElementById('backButton2');
+    const backButton3 = document.getElementById('backButton3');
+    const backButton4 = document.getElementById('backButton4');
+    const backButton5 = document.getElementById('backButton5');
+
+    const loveTimer = document.getElementById('loveTimer');
+
+    const kittenSticker = document.getElementById('kittenSticker');
+    const kittenBubble = document.getElementById('kittenBubble');
+
+    const finalHeartBtn = document.getElementById('finalHeartBtn');
+    const finalHeart = document.getElementById('finalHeart');
+    const finalHeartCounter = document.getElementById('finalHeartCounter');
+
+    function showPage(pageToShow) {
+      pages.forEach(p => p.classList.add('hidden'));
+      pageToShow.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- ЛЕТАЮЩИЕ СЕРДЕЧКИ ---------- */
+    const heartEmojis = ['💜', '💗', '🤍', '💜', '✨', '💜', '💕'];
+
+    function spawnFloatingHearts(originX, originY, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+        el.style.left = originX + 'px';
+        el.style.top = originY + 'px';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 60 + Math.random() * 130;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 40;
+        const rot = (Math.random() - 0.5) * 360;
+
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+
+        el.style.animationDuration = (0.9 + Math.random() * 0.7) + 's';
+        el.style.animationDelay = (Math.random() * 0.12) + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    /* ---------- ГЛАВНАЯ КНОПКА ---------- */
+    let clickCount = 0;
+
+    loveButton.addEventListener('click', (e) => {
+      clickCount++;
+      container.classList.add('visible');
+      heart.classList.add('beating');
+
+      const duration = Math.max(0.35, 1.0 - clickCount * 0.07);
+      heart.style.animationDuration = duration + 's';
+
+      const scale = 1 + Math.min(clickCount - 1, 6) * 0.12;
+      heartWrapper.style.transform = `scale(${scale})`;
+
+      loveButton.textContent = clickCount === 1
+        ? 'Нажато! 💜'
+        : `Нажато ${clickCount} раз! 💜`;
+
+      const rect = loveButton.getBoundingClientRect();
+      const cx = e.clientX || (rect.left + rect.width / 2);
+      const cy = e.clientY || (rect.top + rect.height / 2);
+      spawnFloatingHearts(cx, cy, 12);
+
+      if (clickCount === 1) {
+        setTimeout(() => nextButton.classList.add('visible'), 600);
+      }
+    });
+
+    /* ---------- ТАЙМЕР ---------- */
+    const startTime = Date.now();
+
+    function updateTimer() {
+      const seconds = Math.floor((Date.now() - startTime) / 1000);
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+
+      let text = 'Люблю тебя уже ';
+      if (days > 0) text += `${days} д. `;
+      if (hours > 0) text += `${hours} ч. `;
+      if (minutes > 0) text += `${minutes} мин. `;
+      text += `${secs} сек. 💜`;
+
+      loveTimer.textContent = text;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* ---------- ПЕРЕХОДЫ ---------- */
+    nextButton.addEventListener('click', () => showPage(page2));
+    backButton2.addEventListener('click', () => showPage(page1));
+    moreButton.addEventListener('click', () => showPage(page3));
+    backButton3.addEventListener('click', () => showPage(page2));
+    lizardButton.addEventListener('click', () => showPage(page4));
+    backButton4.addEventListener('click', () => showPage(page3));
+    finalButton.addEventListener('click', () => showPage(page5));
+    backButton5.addEventListener('click', () => showPage(page4));
+
+    /* ---------- КОТЁНОК-СТИКЕР: ТЫК → ФРАЗЫ ---------- */
+    const kittenPhrases = [
+      'мур-мур 🐾',
+      'ты самая лучшая! 💜',
+      'мяу! 🐱',
+      'люблю тебя! 💕'
+    ];
+    let phraseIndex = 0;
+
+    function handleKittenClick(e) {
+      kittenSticker.classList.remove('jump');
+      void kittenSticker.offsetWidth;
+      kittenSticker.classList.add('jump');
+
+      phraseIndex = (phraseIndex + 1) % kittenPhrases.length;
+      kittenBubble.textContent = kittenPhrases[phraseIndex];
+
+      kittenBubble.classList.add('show');
+      setTimeout(() => kittenBubble.classList.remove('show'), 1800);
+
+      const rect = kittenSticker.getBoundingClientRect();
+      const cx = e.clientX || (rect.left + rect.width / 2);
+      const cy = e.clientY || (rect.top + rect.height / 2);
+      spawnFloatingHearts(cx, cy, 8);
+
+      setTimeout(() => kittenSticker.classList.remove('jump'), 650);
+    }
+
+    kittenSticker.addEventListener('click', handleKittenClick);
+
+    kittenSticker.addEventListener('touchstart', () => {
+      kittenBubble.classList.add('show');
+    }, { passive: true });
+
+    kittenSticker.addEventListener('touchend', () => {
+      setTimeout(() => kittenBubble.classList.remove('show'), 1500);
+    });
+
+    /* ---------- ФИНАЛЬНОЕ СЕРДЕЧКО + КОНФЕТТИ НА 20-Й КЛИК ---------- */
+    let finalClicks = 0;
+    let heartScale = 1;
+
+    function spawnHeartConfetti(originX, originY) {
+      const confettiEmojis = ['💜', '💕', '💗', '🤍', '✨'];
+      for (let i = 0; i < 50; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-heart';
+        el.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+
+        el.style.left = originX + 'px';
+        el.style.top = originY + 'px';
+        el.style.fontSize = (16 + Math.random() * 18) + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 120 + Math.random() * 280;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 80;
+        const rot = (Math.random() - 0.5) * 720;
+
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.animationDuration = (1.2 + Math.random() * 0.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.2) + 's';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    finalHeartBtn.addEventListener('click', (e) => {
+      finalClicks++;
+
+      finalHeart.classList.remove('pulse');
+      void finalHeart.offsetWidth;
+      finalHeart.classList.add('pulse');
+
+      if (finalClicks < 20) {
+        heartScale += 0.08;
+        finalHeart.style.transform = `scale(${heartScale})`;
+        finalHeartCounter.textContent = `Тыкнуто ${finalClicks} раз 💜`;
+      } else if (finalClicks === 20) {
+        finalHeart.style.transform = 'scale(0.4)';
+        finalHeartCounter.textContent = 'Конфетти! 🎉💜';
+
+        const rect = finalHeart.getBoundingClientRect();
+        const cx = e.clientX || (rect.left + rect.width / 2);
+        const cy = e.clientY || (rect.top + rect.height / 2);
+        spawnHeartConfetti(cx, cy);
+
+        setTimeout(() => {
+          finalHeart.style.transform = 'scale(1)';
+          heartScale = 1;
+        }, 500);
+      } else {
+        finalClicks = 1;
+        heartScale = 1.08;
+        finalHeart.style.transform = 'scale(1.08)';
+        finalHeartCounter.textContent = `Тыкнуто 1 раз 💜`;
+      }
+    });
+  </script>
+
+</body>
+</html>
